@@ -13,9 +13,9 @@ spec:
       # ADD PROXY HERE — this is the missing part - Need to check if really usefull or not
       env:
         - name: HTTP_PROXY
-          value: "http://proxy-ams-1.cisco.com:80"
+          value: "http://proxy-wsa.esl.cisco.com:80"
         - name: HTTPS_PROXY
-          value: "http://proxy-ams-1.cisco.com:80"
+          value: "http://proxy-wsa.esl.cisco.com:80"
         - name: NO_PROXY
           value: "localhost,.cisco.com,127.0.0.1,.svc,.cluster.local,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
       model:
@@ -29,7 +29,7 @@ spec:
 
   # keep this, it configures the controller (not the pod)
   proxy:
-    httpProxy: "http://proxy-ams-1.cisco.com:80"
-    httpsProxy: "http://proxy-ams-1.cisco.com:80"
+    httpProxy: "http://proxy-wsa.esl.cisco.com:80"
+    httpsProxy: "http://proxy-wsa.esl.cisco.com:80"
     noProxy: "localhost,.cisco.com,127.0.0.1,.svc,.cluster.local,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
     certConfigMap: nim-empty-ca-configmap

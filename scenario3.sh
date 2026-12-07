@@ -2,10 +2,11 @@
 
 # Description: This script runs a 3 containers : one for text generation, one for embeddings, and one for open-webui. Then execute a script to deploy RAG file context.
 # mabuelgh - Mar 2026
+# mabuelgh - Dec 2026
 
 # Variables
-LLM_MODEL="mistralai/Ministral-3-14B-Instruct-2512"
-LLM_EMBEDDING_MODEL="intfloat/e5-mistral-7b-instruct" 
+LLM_MODEL="RedHatAI/Mistral-Small-3.1-24B-Instruct-2503-FP8-dynamic"
+LLM_EMBEDDING_MODEL="nvidia/llama-embed-nemotron-8b" 
 LLM_MODEL_FOLDER="${LLM_MODEL#*/}"
 LLM_EMBEDDING_MODEL_FOLDER="${LLM_EMBEDDING_MODEL#*/}"
 INTERFACE="eno5" # For UCS-X compute node

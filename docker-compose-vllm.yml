@@ -1,15 +1,27 @@
 # mabuelgh - Sep 2025
+# mabuelgh - Dec 2026
 
 name: vllm-and-open-webui
 services:
   vllm:
-    image: vllm/vllm-openai:latest
+    image: vllm/vllm-openai:v0.34.0
     container_name: vllm
-    command: --model /app/model/ --enable-auto-tool-choice  --tool-call-parser hermes
+    command: /app/model --config-format hf --load-format safetensors --tokenizer-mode hf --served-model-name mistral-small-3.1 --max-model-len 16384 --gpu-memory-utilization 0.92 --enable-auto-tool-choice --tool-call-parser mistral
+    # vLLM flags explained:
+    # /app/model                  -> path of the model inside the container (mounted volume)
+    # --config-format hf          -> read Hugging Face config.json (not Mistral params.json)
+    # --load-format safetensors   -> load weights from .safetensors files
+    # --tokenizer-mode hf         -> use the HF tokenizer (mistral mode crashes with this checkpoint)
+    # --served-model-name         -> model name exposed to clients (shown in Open WebUI)
+    # --max-model-len 16384       -> max tokens (prompt + answer) per request
+    # --gpu-memory-utilization    -> share of GPU memory vLLM may use (weights + KV cache)
+    # --enable-auto-tool-choice   -> let the model decide to call tools (needed by Open WebUI)
+    # --tool-call-parser mistral  -> parse Mistral tool calls into OpenAI format
+    # Note: do NOT add --quantization; FP8 is read from the model config (compressed-tensors)
     volumes:
-      - ./models/Phi-4-mini-instruct:/app/model
+      - ./models/Mistral-Small-3.1-24B-Instruct-2503-FP8-dynamic:/app/model
     ports:
-      - "8000:8000"
+      - "8001:8000"
     restart: always
     ipc: host
     environment:
@@ -29,7 +41,7 @@ services:
     volumes:
     - ./open-webui:/app/backend/data
     ports:
-      - "3000:8080"
+      - "3001:8080"
     environment:
       - OPENAI_API_BASE_URL=http://vllm:8000/v1
       - OFFLINE_MODE=true

@@ -1,13 +1,16 @@
+# mabuelgh - Mar 2026
+# mabuelgh - Dec 2026
+
 services:
   # vLLM instance on GPU 1
   vllm-gpu:
-    image: vllm/vllm-openai:v0.14.1
+    image: vllm/vllm-openai:v0.34.0
     container_name: vllm-mistral
-    command: --model /app/model/ --port 8001 --max-model-len 32768 --dtype bfloat16 --enable-auto-tool-choice --tool-call-parser mistral
+    command: /app/model --config-format hf --load-format safetensors --tokenizer-mode hf --served-model-name mistral-small-3.1 --max-model-len 16384 --gpu-memory-utilization 0.92 --enable-auto-tool-choice --tool-call-parser mistral
     volumes:
-      - ./models/Ministral-3-14B-Instruct-2512:/app/model
+      - ./models/Mistral-Small-3.1-24B-Instruct-2503-FP8-dynamic:/app/model
     ports:
-      - "8001:8001"
+      - "8001:8000"
     restart: always
     ipc: host
     environment:
@@ -29,7 +32,7 @@ services:
     ports:
       - "3001:8080"
     environment:
-      - OPENAI_API_BASE_URL=http://vllm-mistral:8001/v1
+      - OPENAI_API_BASE_URL=http://vllm-mistral:8000/v1
       - OFFLINE_MODE=true
       - OPENAI_API_KEY=none
       - WEBUI_AUTH=false
@@ -43,11 +46,11 @@ services:
 
   # vLLM instance on GPU 0 for embedding model
   vllm-embedding:
-    image: vllm/vllm-openai:v0.14.1
+    image: vllm/vllm-openai:v0.34.0
     container_name: vllm-embedding
-    command: --model /app/model/rag
+    command: /app/model/rag --trust-remote-code
     volumes:
-      - ./models/e5-mistral-7b-instruct:/app/model/rag
+      - ./models/llama-embed-nemotron-8b:/app/model/rag
     ports:
       - "8010:8000"
     restart: always

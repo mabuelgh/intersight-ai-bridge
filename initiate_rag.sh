@@ -11,7 +11,7 @@ KNOWLEDGE_NAME="RAG-KB"
 KNOWLEDGE_DESC="Auto-created on startup"
 MODEL_ID="model-with-kb"
 MODEL_NAME="Model with knowledge"
-BASE_MODEL="/app/model/"
+BASE_MODEL="mistral-small-3.1"
 MODEL_DESC="Custom model with knowledge base"
 FILES_DIR="./rag-files"
 
@@ -154,7 +154,9 @@ UPDATE_RESPONSE=$(curl -s -X POST "$BASE_URL/api/v1/models/model/update" \
         }
       ]
     },
-    \"params\": {},
+    \"params\": {
+      \"function_calling\": \"legacy\"
+    },
     \"access_grants\": [],
     \"is_active\": true
   }")
